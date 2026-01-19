@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Splitwise - Expense Sharing Made Easy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Splitwise</h1>
+        <p class="subtitle">Split expenses with friends, simplified</p>
+      </header>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="users"> Users</button>
+        <button class="tab" data-tab="groups"> Groups</button>
+        <button class="tab" data-tab="expenses"> Expenses</button>
+        <button class="tab" data-tab="balances">Balances</button>
+        <button class="tab" data-tab="settlements">Settlements</button>
+      </div>
+
+      <div id="users-tab" class="tab-content active">
+        <div class="section">
+          <h2>Create User</h2>
+          <form id="create-user-form" class="form">
+            <input type="text" id="user-name" placeholder="Name" required />
+            <input type="email" id="user-email" placeholder="Email" required />
+            <button type="submit" class="btn btn-primary">Create User</button>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>All Users</h2>
+          <button id="refresh-users" class="btn btn-secondary">Refresh</button>
+          <div id="users-list" class="list"></div>
+        </div>
+      </div>
+
+      <div id="groups-tab" class="tab-content">
+        <div class="section">
+          <h2>Create Group</h2>
+          <form id="create-group-form" class="form">
+            <input
+              type="text"
+              id="group-name"
+              placeholder="Group Name"
+              required
+            />
+            <input
+              type="text"
+              id="group-description"
+              placeholder="Description"
+            />
+            <select id="group-creator" required>
+              <option value="">Select Creator</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Create Group</button>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Add Member to Group</h2>
+          <form id="add-member-form" class="form">
+            <select id="member-group" required>
+              <option value="">Select Group</option>
+            </select>
+            <select id="member-user" required>
+              <option value="">Select User</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Add Member</button>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>All Groups</h2>
+          <button id="refresh-groups" class="btn btn-secondary">Refresh</button>
+          <div id="groups-list" class="list"></div>
+        </div>
+      </div>
+
+      <div id="expenses-tab" class="tab-content">
+        <div class="section">
+          <h2>Add Expense</h2>
+          <form id="create-expense-form" class="form">
+            <select id="expense-group" required>
+              <option value="">Select Group</option>
+            </select>
+            <input
+              type="text"
+              id="expense-description"
+              placeholder="Description (e.g., Dinner)"
+              required
+            />
+            <input
+              type="number"
+              id="expense-amount"
+              placeholder="Amount"
+              step="0.01"
+              min="0.01"
+              required
+            />
+            <select id="expense-payer" required>
+              <option value="">Who Paid?</option>
+            </select>
+
+            <div class="split-section">
+              <h3>Split Among:</h3>
+              <div id="split-members"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Expense</button>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Group Expenses</h2>
+          <select id="view-expenses-group">
+            <option value="">Select Group</option>
+          </select>
+          <button id="view-expenses" class="btn btn-secondary">
+            View Expenses
+          </button>
+          <div id="expenses-list" class="list"></div>
+        </div>
+      </div>
+
+      <div id="balances-tab" class="tab-content">
+        <div class="section">
+          <h2>Group Balances</h2>
+          <select id="balance-group">
+            <option value="">Select Group</option>
+          </select>
+          <button id="view-balances" class="btn btn-secondary">
+            View Balances
+          </button>
+          <div id="balances-list" class="list"></div>
+        </div>
+      </div>
+
+      <div id="settlements-tab" class="tab-content">
+        <div class="section">
+          <h2>Settle Balance</h2>
+          <form id="create-settlement-form" class="form">
+            <select id="settlement-group" required>
+              <option value="">Select Group</option>
+            </select>
+            <select id="settlement-payer" required>
+              <option value="">Who is Paying?</option>
+            </select>
+            <select id="settlement-receiver" required>
+              <option value="">Who is Receiving?</option>
+            </select>
+            <input
+              type="number"
+              id="settlement-amount"
+              placeholder="Amount"
+              step="0.01"
+              min="0.01"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Settle</button>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Settlement History</h2>
+          <select id="view-settlements-group">
+            <option value="">Select Group</option>
+          </select>
+          <button id="view-settlements" class="btn btn-secondary">
+            View Settlements
+          </button>
+          <div id="settlements-list" class="list"></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
